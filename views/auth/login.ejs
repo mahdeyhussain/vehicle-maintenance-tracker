@@ -1,0 +1,20 @@
+<%- include('../partials/header') %>
+<%- include('../partials/main_nav') %>
+
+<main class="container">
+    <div class="row">
+        <div class="col-md-6 offset-md-3">
+            <h1 class="page-title"><i class="fa-solid fa-right-to-bracket"></i> Login</h1>
+            <div class="card form-card shadow-sm">
+                <div class="card-body text-center">
+                    <p>Log in to add, edit or delete service records.</p>
+                    <!-- starts the GitHub login flow -->
+                    <a href="/auth/github" class="btn btn-dark btn-lg w-100">
+                        <i class="fa-brands fa-github"></i> Sign in with GitHub</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<%- include('../partials/footer') %>

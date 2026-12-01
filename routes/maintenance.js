@@ -4,7 +4,15 @@ let router = express.Router();
 // connect this router to the Maintenance model
 let Maintenance = require('../models/maintenance');
 
-/* READ - GET /maintenance - list every record */
+// only logged-in users can create, update or delete; others are sent to the login page
+function requireAuth(req, res, next) {
+    if (!req.isAuthenticated()) {
+        return res.redirect('/login');
+    }
+    next();
+}
+
+/* READ - GET /maintenance - list every record (public: anyone can view) */
 router.get('/', async (req, res, next) => {
     try {
         // find() with no filter returns every document; sort newest service date first
@@ -20,13 +28,13 @@ router.get('/', async (req, res, next) => {
     }
 });
 
-/* CREATE - GET /maintenance/add - show the empty form */
-router.get('/add', (req, res, next) => {
+/* CREATE - GET /maintenance/add - show the empty form (login required) */
+router.get('/add', requireAuth, (req, res, next) => {
     res.render('maintenance/add', { title: 'Add Record' });
 });
 
-/* CREATE - POST /maintenance/add - save the new record */
-router.post('/add', async (req, res, next) => {
+/* CREATE - POST /maintenance/add - save the new record (login required) */
+router.post('/add', requireAuth, async (req, res, next) => {
     try {
         // build a new document from the form fields (req.body comes from express.urlencoded in app.js)
         let newRecord = new Maintenance({
@@ -47,8 +55,8 @@ router.post('/add', async (req, res, next) => {
     }
 });
 
-/* UPDATE - GET /maintenance/edit/:id - show the form filled in with the record */
-router.get('/edit/:id', async (req, res, next) => {
+/* UPDATE - GET /maintenance/edit/:id - show the form filled in with the record (login required) */
+router.get('/edit/:id', requireAuth, async (req, res, next) => {
     try {
         // :id in the URL is available as req.params.id
         const record = await Maintenance.findById(req.params.id);
@@ -63,8 +71,8 @@ router.get('/edit/:id', async (req, res, next) => {
     }
 });
 
-/* UPDATE - POST /maintenance/edit/:id - save the changes */
-router.post('/edit/:id', async (req, res, next) => {
+/* UPDATE - POST /maintenance/edit/:id - save the changes (login required) */
+router.post('/edit/:id', requireAuth, async (req, res, next) => {
     try {
         // replace the fields of the record with this id using the submitted form values
         await Maintenance.findByIdAndUpdate(req.params.id, {
@@ -84,8 +92,8 @@ router.post('/edit/:id', async (req, res, next) => {
     }
 });
 
-/* DELETE - GET /maintenance/delete/:id - remove the record, then go back to the list */
-router.get('/delete/:id', async (req, res, next) => {
+/* DELETE - GET /maintenance/delete/:id - remove the record, then go back to the list (login required) */
+router.get('/delete/:id', requireAuth, async (req, res, next) => {
     try {
         await Maintenance.findByIdAndDelete(req.params.id);
         res.redirect('/maintenance');

@@ -6,6 +6,9 @@ var express = require('express');
 var path = require('path');
 var cookieParser = require('cookie-parser');
 var logger = require('morgan');
+var session = require('express-session');     // keeps users logged in between pages
+var passport = require('./passport');          // GitHub login setup
+var authRouter = require('../routes/auth');
 
 var indexRouter = require('../routes/index');
 var usersRouter = require('../routes/users');
@@ -37,7 +40,22 @@ app.use(express.static(path.join(__dirname, '../public')));
 
 // serve node_modules as static files so views can link Bootstrap and Font Awesome
 app.use(express.static(path.join(__dirname, '../node_modules')));
+// sessions + Passport (must come before the routes)
+app.use(session({
+    secret: process.env.SESSION_SECRET,   // signs the session cookie
+    resave: false,
+    saveUninitialized: false
+}));
+app.use(passport.initialize());
+app.use(passport.session());
+
+// make the logged-in user (or null) available in every view as "user"
+app.use((req, res, next) => {
+    res.locals.user = req.user || null;
+    next();
+});
 app.use('/', indexRouter);
+app.use('/', authRouter);
 app.use('/users', usersRouter);
 app.use('/maintenance', maintenanceRouter);
 
