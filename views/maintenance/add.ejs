@@ -1,0 +1,67 @@
+<%- include('../partials/header') %>
+<%- include('../partials/main_nav') %>
+
+<main class="container">
+    <div class="row">
+        <!-- form is 8 of 12 columns wide and centred on large screens, full width on small -->
+        <div class="col-lg-8 offset-lg-2">
+            <h1 class="page-title"><i class="fa-solid fa-plus"></i> <%= title %></h1>
+
+            <div class="card form-card shadow-sm">
+                <div class="card-body">
+                    <!-- sends the fields to router.post('/add') -->
+                    <form action="/maintenance/add" method="post">
+
+                        <div class="mb-3">
+                            <label for="vehicle" class="form-label">Vehicle</label>
+                            <input type="text" class="form-control" id="vehicle" name="vehicle"
+                                placeholder="e.g. 2015 Honda Civic" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="serviceType" class="form-label">Service Type</label>
+                            <select class="form-select" id="serviceType" name="serviceType" required>
+                                <!-- build one option per service type with forEach -->
+                                <% ['Oil Change', 'Brakes', 'Tires', 'Battery', 'Inspection', 'Engine', 'Transmission', 'Other'].forEach(function (type) { %>
+                                    <option value="<%= type %>"><%= type %></option>
+                                <% }); %>
+                            </select>
+                        </div>
+
+                        <!-- three fields side by side on medium screens and up (Bootstrap grid) -->
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <label for="serviceDate" class="form-label">Service Date</label>
+                                <input type="date" class="form-control" id="serviceDate" name="serviceDate" required>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label for="mileage" class="form-label">Mileage (km)</label>
+                                <input type="number" class="form-control" id="mileage" name="mileage" min="0" required>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label for="cost" class="form-label">Cost ($)</label>
+                                <input type="number" class="form-control" id="cost" name="cost" min="0" step="0.01" required>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="shop" class="form-label">Shop</label>
+                            <input type="text" class="form-control" id="shop" name="shop" placeholder="e.g. Midas Oshawa">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="notes" class="form-label">Notes</label>
+                            <textarea class="form-control" id="notes" name="notes" rows="3"
+                                placeholder="e.g. Synthetic 5W-30, rotated tires"></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-accent"><i class="fa-solid fa-floppy-disk"></i> Save Record</button>
+                        <a href="/maintenance" class="btn btn-outline-secondary">Cancel</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<%- include('../partials/footer') %>

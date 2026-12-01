@@ -1,11 +1,49 @@
-<!DOCTYPE html>
-<html>
-  <head>
-    <title><%= title %></title>
-    <link rel='stylesheet' href='/content/app.css' />
-  </head>
-  <body>
-    <h1><%= title %></h1>
-    <p>Welcome to <%= title %></p>
-  </body>
-</html>
+<%- include('partials/header') %>
+<%- include('partials/main_nav') %>
+
+<!-- splash (hero) section: the first thing visitors see -->
+<section class="hero text-center">
+    <div class="container">
+        <i class="fa-solid fa-car-side hero-icon"></i>
+        <h1 class="display-4 fw-bold">Keep Your Vehicle Running Smoothly</h1>
+        <p class="lead">Log every oil change, brake job and tire swap in one place. Track mileage, costs and
+            service history so you always know what's due next.</p>
+        <a href="/maintenance" class="btn btn-accent btn-lg me-2 mb-2"><i class="fa-solid fa-list"></i> View Service Records</a>
+        <a href="/maintenance/add" class="btn btn-outline-light btn-lg mb-2"><i class="fa-solid fa-plus"></i> Add a Record</a>
+    </div>
+</section>
+
+<!-- features: three Bootstrap cards, side by side on laptops and stacked on phones -->
+<main class="container">
+    <section class="row g-4 features">
+        <div class="col-md-4">
+            <div class="card h-100 text-center shadow-sm">
+                <div class="card-body">
+                    <i class="fa-solid fa-oil-can feature-icon"></i>
+                    <h2 class="h5 card-title">Log Every Service</h2>
+                    <p class="card-text">Record the service type, date, mileage, shop and notes for every visit.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 text-center shadow-sm">
+                <div class="card-body">
+                    <i class="fa-solid fa-dollar-sign feature-icon"></i>
+                    <h2 class="h5 card-title">Track Your Costs</h2>
+                    <p class="card-text">See what each service cost and keep your whole maintenance history in one list.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 text-center shadow-sm">
+                <div class="card-body">
+                    <i class="fa-solid fa-gauge-high feature-icon"></i>
+                    <h2 class="h5 card-title">Stay on Schedule</h2>
+                    <p class="card-text">Use your mileage history to know when the next oil change or inspection is due.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- title is sent from each route with res.render('view', { title: '...' }) -->
+    <title><%= title %> | Vehicle Maintenance Tracker</title>
+
+    <!-- Third-party stylesheets (also referenced in README.md):
+         Bootstrap 5 - https://getbootstrap.com - layout, navbar, cards, tables and forms
+         Font Awesome Free - https://fontawesome.com - icons
+         Both are installed with npm and served from node_modules (see config/app.js) -->
+    <link rel="stylesheet" href="/bootstrap/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/@fortawesome/fontawesome-free/css/all.min.css">
+    <!-- my own CSS, loaded last so it can override Bootstrap -->
+    <link rel="stylesheet" href="/content/app.css">
+</head>
+
+<body>

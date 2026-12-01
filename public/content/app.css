@@ -1,0 +1,105 @@
+/* app.css - my own CSS (no third-party code here), loaded after Bootstrap so it can override it */
+
+/* Colour scheme: "garage" theme
+   #1F2933 charcoal   - navbar, footer, hero, main text
+   #323F4B slate      - gradients
+   #F5A623 amber      - buttons, highlights, icons
+   #F5F7FA light grey - page background, light text */
+
+body {
+    background-color: #F5F7FA;
+    color: #1F2933;
+}
+
+/* navbar: horizontal gradient with an amber line underneath */
+.site-nav {
+    background: linear-gradient(90deg, #1F2933 0%, #323F4B 100%);
+    border-bottom: 3px solid #F5A623;
+}
+
+.brand-accent {
+    color: #F5A623;
+    font-weight: bold;
+}
+
+/* current page and hovered links turn amber */
+.site-nav .nav-link:hover,
+.site-nav .nav-link.active {
+    color: #F5A623;
+}
+
+/* splash (hero) section: diagonal gradient banner */
+.hero {
+    background: linear-gradient(135deg, #1F2933 0%, #323F4B 100%);
+    color: #F5F7FA;
+    padding: 80px 0;
+    margin-bottom: 40px;
+}
+
+.hero h1 {
+    color: #F5F7FA;
+}
+
+.hero-icon {
+    font-size: 4rem;
+    color: #F5A623;
+    margin-bottom: 20px;
+}
+
+/* custom amber button: Bootstrap 5.3 buttons read their colours from CSS variables */
+.btn-accent {
+    --bs-btn-bg: #F5A623;
+    --bs-btn-border-color: #F5A623;
+    --bs-btn-color: #1F2933;
+    --bs-btn-hover-bg: #D98E04;
+    --bs-btn-hover-border-color: #D98E04;
+    --bs-btn-hover-color: #1F2933;
+    --bs-btn-active-bg: #D98E04;
+    --bs-btn-active-border-color: #D98E04;
+    font-weight: bold;
+}
+
+/* feature cards: amber top border and a small lift on hover */
+.features .card {
+    border-top: 4px solid #F5A623;
+    transition: transform 0.3s;
+}
+
+.features .card:hover {
+    transform: translateY(-5px);
+}
+
+.feature-icon {
+    font-size: 2.5rem;
+    color: #F5A623;
+    margin-bottom: 15px;
+}
+
+/* footer */
+.site-footer {
+    background-color: #1F2933;
+    color: #F5F7FA;
+}
+
+.site-footer a {
+    color: #F5A623;
+}
+
+/* page headings on the list and form pages, with an amber bar on the left */
+.page-title {
+    border-left: 6px solid #F5A623;
+    padding-left: 12px;
+    margin: 30px 0 20px;
+}
+
+/* form card with an amber top border */
+.form-card {
+    border-top: 4px solid #F5A623;
+}
+
+/* amber glow instead of Bootstrap's blue when a form box is selected */
+.form-control:focus,
+.form-select:focus {
+    border-color: #F5A623;
+    box-shadow: 0 0 0 0.25rem rgba(245, 166, 35, 0.25);
+}
