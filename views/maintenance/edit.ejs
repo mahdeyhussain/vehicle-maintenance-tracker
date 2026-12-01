@@ -1,0 +1,70 @@
+<%- include('../partials/header') %>
+<%- include('../partials/main_nav') %>
+
+<main class="container">
+    <div class="row">
+        <div class="col-lg-8 offset-lg-2">
+            <h1 class="page-title"><i class="fa-solid fa-pen-to-square"></i> <%= title %></h1>
+
+            <div class="card form-card shadow-sm">
+                <div class="card-body">
+                    <!-- sends the changes to router.post('/edit/:id') for this record -->
+                    <form action="/maintenance/edit/<%= record._id %>" method="post">
+
+                        <!-- value="..." fills each box with the record's current data -->
+                        <div class="mb-3">
+                            <label for="vehicle" class="form-label">Vehicle</label>
+                            <input type="text" class="form-control" id="vehicle" name="vehicle"
+                                value="<%= record.vehicle %>" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="serviceType" class="form-label">Service Type</label>
+                            <select class="form-select" id="serviceType" name="serviceType" required>
+                                <!-- 'selected' is added to the option that matches the record's current service type -->
+                                <% ['Oil Change', 'Brakes', 'Tires', 'Battery', 'Inspection', 'Engine', 'Transmission', 'Other'].forEach(function (type) { %>
+                                    <option value="<%= type %>" <%= record.serviceType == type ? 'selected' : '' %>><%= type %></option>
+                                <% }); %>
+                            </select>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <label for="serviceDate" class="form-label">Service Date</label>
+                                <!-- date inputs need the YYYY-MM-DD format -->
+                                <input type="date" class="form-control" id="serviceDate" name="serviceDate"
+                                    value="<%= record.serviceDate ? record.serviceDate.toISOString().split('T')[0] : '' %>" required>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label for="mileage" class="form-label">Mileage (km)</label>
+                                <input type="number" class="form-control" id="mileage" name="mileage" min="0"
+                                    value="<%= record.mileage %>" required>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label for="cost" class="form-label">Cost ($)</label>
+                                <input type="number" class="form-control" id="cost" name="cost" min="0" step="0.01"
+                                    value="<%= record.cost %>" required>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="shop" class="form-label">Shop</label>
+                            <input type="text" class="form-control" id="shop" name="shop" value="<%= record.shop %>">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="notes" class="form-label">Notes</label>
+                            <!-- a textarea has no value attribute: its text goes between the tags -->
+                            <textarea class="form-control" id="notes" name="notes" rows="3"><%= record.notes %></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-accent"><i class="fa-solid fa-floppy-disk"></i> Update Record</button>
+                        <a href="/maintenance" class="btn btn-outline-secondary">Cancel</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<%- include('../partials/footer') %>

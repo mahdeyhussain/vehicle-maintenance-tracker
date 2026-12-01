@@ -47,8 +47,53 @@ router.post('/add', async (req, res, next) => {
     }
 });
 
-/* UPDATE */
+/* UPDATE - GET /maintenance/edit/:id - show the form filled in with the record */
+router.get('/edit/:id', async (req, res, next) => {
+    try {
+        // :id in the URL is available as req.params.id
+        const record = await Maintenance.findById(req.params.id);
+        if (!record) {
+            return res.redirect('/maintenance');   // no record with that id
+        }
+        res.render('maintenance/edit', { title: 'Edit Record', record: record });
+    }
+    catch (err) {
+        console.log(err);
+        next(err);
+    }
+});
 
-/* DELETE */
+/* UPDATE - POST /maintenance/edit/:id - save the changes */
+router.post('/edit/:id', async (req, res, next) => {
+    try {
+        // replace the fields of the record with this id using the submitted form values
+        await Maintenance.findByIdAndUpdate(req.params.id, {
+            vehicle: req.body.vehicle,
+            serviceType: req.body.serviceType,
+            serviceDate: req.body.serviceDate,
+            mileage: req.body.mileage,
+            cost: req.body.cost,
+            shop: req.body.shop,
+            notes: req.body.notes
+        });
+        res.redirect('/maintenance');
+    }
+    catch (err) {
+        console.log(err);
+        next(err);
+    }
+});
+
+/* DELETE - GET /maintenance/delete/:id - remove the record, then go back to the list */
+router.get('/delete/:id', async (req, res, next) => {
+    try {
+        await Maintenance.findByIdAndDelete(req.params.id);
+        res.redirect('/maintenance');
+    }
+    catch (err) {
+        console.log(err);
+        next(err);
+    }
+});
 
 module.exports = router;
