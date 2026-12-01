@@ -1,3 +1,6 @@
+// load variables from the .env file into process.env (must run before db.js is used)
+require('dotenv').config();
+
 var createError = require('http-errors');
 var express = require('express');
 var path = require('path');
@@ -9,6 +12,18 @@ var usersRouter = require('../routes/users');
 
 var app = express();
 
+// connect to MongoDB Atlas using Mongoose
+const mongoose = require('mongoose');
+let DB = require('./db');            // config file that holds the connection string
+mongoose.connect(DB.URI);
+let mongoDB = mongoose.connection;
+// log an error if the connection fails
+mongoDB.on('error', console.error.bind(console, 'Connection Error'));
+// log once when the connection opens
+mongoDB.once('open', () => {
+    console.log('Connected to MongoDB Atlas');
+});
+
 // view engine setup
 app.set('views', path.join(__dirname, '../views'));
 app.set('view engine', 'ejs');
@@ -19,6 +34,8 @@ app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, '../public')));
 
+// serve node_modules as static files so views can link Bootstrap and Font Awesome
+app.use(express.static(path.join(__dirname, '../node_modules')));
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
 
@@ -35,7 +52,7 @@ app.use(function(err, req, res, next) {
 
   // render the error page
   res.status(err.status || 500);
-  res.render('error');
+  res.render('error', { title: 'Error' });
 });
 
 module.exports = app;
